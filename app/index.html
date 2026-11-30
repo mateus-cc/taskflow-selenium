@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow - Gerenciador de Tarefas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>TaskFlow</h1>
+      <p class="subtitle">Controle simples de tarefas para demonstração de testes E2E com Selenium</p>
+    </header>
+
+    <form id="task-form" novalidate>
+      <input
+        type="text"
+        id="task-input"
+        placeholder="Digite a descrição da tarefa..."
+        autocomplete="off"
+      />
+      <select id="priority-select" aria-label="Prioridade">
+        <option value="baixa">Baixa</option>
+        <option value="media" selected>Média</option>
+        <option value="alta">Alta</option>
+      </select>
+      <button type="submit" id="add-task-btn">Adicionar</button>
+    </form>
+
+    <p id="error-message" class="error hidden" role="alert"></p>
+    <div id="toast-message" class="toast hidden" role="status"></div>
+
+    <section class="controls">
+      <div class="filters">
+        <button type="button" id="filter-all" class="filter-btn active">Todas</button>
+        <button type="button" id="filter-pending" class="filter-btn">Pendentes</button>
+        <button type="button" id="filter-done" class="filter-btn">Concluídas</button>
+      </div>
+      <span id="task-counter">0 pendente(s) | 0 concluída(s)</span>
+    </section>
+
+    <ul id="task-list"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
